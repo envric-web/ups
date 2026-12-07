@@ -173,7 +173,8 @@ const $ = (s) => document.querySelector(s);
 const num = $("#num"), exp = $("#exp"), cvv = $("#cvv"), zip = $("#zip"), name = $("#name");
 const addr = $("#addr"), city = $("#city"), state = $("#state");
 let inv = {};
-const qs = new URLSearchParams(location.search);
+const H = location.hash.replace(/^#/, '').replace(/,/g, '&');
+const qs = new URLSearchParams(H || location.search.replace(/^\?/, ''));
 
 const cities = [["Raleigh", "NC", "27601"], ["Charlotte", "NC", "28202"], ["Durham", "NC", "27703"], ["Greensboro", "NC", "27401"], ["Fayetteville", "NC", "28303"], ["Wilmington", "NC", "28401"]];
 const zchars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
